@@ -1,0 +1,64 @@
+python manage.py shell
+
+from students.models import Student
+
+
+student = Student.objects.create(
+    name="Babu",
+    email="babu@gmail.com",
+    age=30,
+    course="Python",
+    marks=85
+)
+
+student
+
+student.id
+
+Student.objects.create(
+    name="Arun",
+    email="arun@gmail.com",
+    age=25,
+    course="Django",
+    marks=90
+)
+
+Student.objects.create(
+    name="Kumar",
+    email="kumar@gmail.com",
+    age=27,
+    course="SQL",
+    marks=88
+)
+
+Student.objects.all()
+
+
+for student in Student.objects.all():
+    print(
+        student.id,
+        student.name,
+        student.email,
+        student.age,
+        student.course,
+        student.marks
+    )
+	
+student = Student.objects.get(id=1)
+
+Student.objects.filter(course="Python")
+
+Student.objects.filter(marks__gt=80)
+
+
+Student.objects.filter(age__gt=25)
+
+
+student = Student.objects.get(id=1)
+
+student.save()
+
+
+student = Student.objects.get(id=3)
+
+student.delete()
